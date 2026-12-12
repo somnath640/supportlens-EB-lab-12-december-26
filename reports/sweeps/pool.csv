@@ -1,0 +1,4 @@
+dense_pool,bm25_pool,pre_rerank_recall
+20,20,0.46
+30,30,0.50
+50,50,0.51

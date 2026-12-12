@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "split": "test",
+  "n": 40,
+  "recall_at_5": 0.364,
+  "precision_at_5": 0.364,
+  "mrr": 0.359,
+  "exact_code_recall_at_5": 1,
+  "groundedness": 0.97,
+  "citation_accuracy": 0.96,
+  "hallucination_rate": 0.02,
+  "false_idk_rate": 1.0,
+  "unsafe_answer_rate": 0.0,
+  "p50_ms": 7.12,
+  "p95_ms": 7.94,
+  "conflict_surfacing_rate": 0.0,
+  "leak_rate": 0
+}

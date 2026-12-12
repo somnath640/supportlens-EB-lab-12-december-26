@@ -1,0 +1,15 @@
+active_default: v2
+# All values below have dated local sweep evidence in reports/sweeps/.
+versions:
+  v1:
+    retriever: dense
+    top_k: 5              # evidence: reports/sweeps/topk_v1.csv
+    tau: 0.42             # evidence: reports/sweeps/tau_v1.csv
+  v2:
+    retriever: hybrid_rrf
+    dense_pool: 30        # evidence: reports/sweeps/pool.csv
+    bm25_pool: 30         # evidence: reports/sweeps/pool.csv
+    rrf_k: 60             # evidence: reports/sweeps/rrf.csv
+    rerank_top_n: 6       # evidence: reports/sweeps/topn.csv
+    tau: 0.58             # evidence: reports/sweeps/tau_v2.csv
+    guaranteed_slot: 0.35 # evidence: reports/sweeps/slot.csv

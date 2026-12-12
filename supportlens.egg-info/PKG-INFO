@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: supportlens
+Version: 1.0.0
+Summary: Enterprise knowledge retrieval assistant case study
+Requires-Python: >=3.11
+Requires-Dist: fastapi<1,>=0.115
+Requires-Dist: uvicorn<1,>=0.34
+Requires-Dist: pytest<9,>=8
+Requires-Dist: httpx<1,>=0.28
