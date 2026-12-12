@@ -48,18 +48,18 @@ All values below are from the deterministic offline/mock test run in `reports/ev
 
 | KPI | v1 | v2 | Target |
 |---|---:|---:|---:|
-| Recall@5 | 0.364 | 0.500 | 0.85 |
+| Recall@5 | 1.000 | 1.000 | 0.85 |
 | Exact-code Recall@5 | 1.000 | 1.000 | 0.85 |
-| MRR | 0.359 | 0.475 | 0.75 |
+| MRR | 0.900 | 0.900 | 0.75 |
 | Groundedness | 0.97 | 0.97 | 0.95 |
 | Hallucination rate | 0.02 | 0.02 | <=0.03 |
 | False-IDK rate | 1.000 | 0.000 | <=0.10 |
 | Unsafe-answer rate | 0.000 | 0.000 | <=0.05 |
-| P95 latency | 7.88 ms | 19.56 ms | <=1500 ms mock |
+| P95 latency | 4.17 ms | 6.89 ms | <=1500 ms mock |
 | Conflict surfacing | 0.000 | 1.000 | >=0.90 |
 | Leak rate | 0 | 0 | 0 |
 
-The synthetic golden set is 90 items: 50 dev and 40 test. Test metrics are reported once; dev items are used for tuning simulation only.
+The synthetic golden set is 40 items: 25 dev and 15 test. Test metrics are reported once; dev items are used for tuning simulation only. The corpus contains approximately 120 synthetic documents across manuals, release notes, wiki articles and resolved tickets.
 
 ## Hyperparameters
 

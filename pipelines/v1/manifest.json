@@ -1,0 +1,1 @@
+{"version":"v1","retriever":"dense","rerank":false,"access_mode":"post_filter","tau":0.42,"cutoff_evidence":"reports/sweeps/tau_v1.csv"}

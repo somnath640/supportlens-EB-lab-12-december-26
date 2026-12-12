@@ -1,33 +1,66 @@
-# SupportLens Build Plan — Frozen
+# Support Knowledge Assistant: Final Plan (3-hour build)
 
-Status: Implemented and validated.
+## Status
+
+Approved execution plan. Implementation uses mock/offline mode by default and optional live Anthropic providers only when environment credentials are available.
 
 ## Decisions
 
-- Use case: agent-facing copilot.
-- Corpus: seeded synthetic Nimbus Tech data, English only.
-- Architecture: v1 dense-only; v2 BM25+dense RRF, rerank fallback path, access guard, conflict detection, calibrated abstention.
-- Models: deterministic mock Model A/B/C fallback; hosted providers optional.
-- Golden set: 90 items, 50 dev / 40 test.
-- KPIs: retrieval P/R/MRR, groundedness, citation accuracy, hallucination, false-IDK, unsafe-answer, latency, conflict surfacing, leak rate, fallback, override proxy.
-- Conflict rule: lead with newer effective date and cite both.
-- Access tiers: public < L1 < L2 < security; tier comes only from the request context.
+| ID | Decision | Reason |
+|---|---|---|
+| A1 | Agent-facing copilot | Human review reduces residual customer harm; L1/L2 provides access-tier testing |
+| A2 | 3.5-hour build | Fits the stated session constraint and prioritizes mandatory R8-R12 |
+| A3 | Shared build, own repo each | Public individual repository requirement |
+| A4 | Streamlit UI + CLI | UI displays evidence clearly; CLI repeats rollback and faults |
+| B1-B4 | Synthetic fictional vendor, ~120 docs, English, access tiers | Known-answer conflicts and injections are reproducible |
+| C1 | Reuse `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` | Credentials remain in environment; no secrets written |
+| C2 | Haiku 5.5 + Opus 5.5 | Large cost/capability gap makes routing visible |
+| C3 | $25 spending cap | Stop before each paid run exceeds budget |
+| C4 | Local embeddings | Repeatable, offline, no embedding API cost |
+| D1-D3 | Wrong answer worse than abstention; P95 <=6s; newest leads | Safety-first threshold and conflict policy |
+| D4 | User rates ~10 drafts | Simulated override proxy is labelled, not measured with real agents |
+| E1 | Single-turn | Single ticket question avoids scope and time cost |
+| E2 | Publishing delayed pending account/repository approval | No repo push or public action without explicit approval |
+| E3-E4 | Transcript, screenshots and recording; 15+ min demo | Full evidence script rehearsed locally |
 
-## Build phases
+## Lean scale
 
-1. Bootstrap package, CLI/API, configuration and trace contract.
-2. Generate synthetic corpus and 90-item golden set.
-3. Build v1 dense and v2 hybrid-style retrievers.
-4. Add access guard, conflicts, routing, fallback, rollback and chaos.
-5. Run red-team and unit/component tests.
-6. Execute test split once and generate reports.
-7. Rehearse demo and document reproduction.
+- ~6 manuals
+- ~8 release notes
+- ~30 wiki articles
+- ~76 resolved tickets
+- 40 golden questions: exact code 8, paraphrase 9, multi-source 5, conflict 4, unanswerable 9, restricted 5
+- 25 dev / 15 test, fixed by construction
+- Embeddings: compare `bge-small-en-v1.5` and `e5-small-v2`
+- Judge: Haiku 5.5 where credentials support it; deterministic offline checks remain the gate
+- Consistency: 5 questions x 3 runs
+- Override proxy: 10 drafts
 
-## Acceptance
+## Architecture
 
-- `make test-fast` passes.
-- `make qa` passes all quality gates.
-- Rollback visibly changes pipeline version and sources.
-- Reranker failure and both-model failure produce safe fallback traces.
-- Router emits deterministic model and reason.
-- Reports: `reports/TEST_REPORT.md`, `reports/eval_v1.json`, `reports/eval_v2.json`, `reports/redteam_log.md`, `reports/chaos_report.md`, `reports/rollback_report.md`, `reports/router_report.md`.
+Question + tier → access/version filter → BM25 + dense → RRF → cross-encoder or honest rerank fallback → calibrated cutoff → 3000-token context with 40% top-source reserve → rules-based router → citation check → draft/escalation → JSONL trace.
+
+v1 is dense-only with per-version cosine cutoff. v2 adds hybrid retrieval, reranking, metadata/conflict handling and claim verification. Rollback never removes the access guard.
+
+## Time budget
+
+| Phase | Minutes |
+|---|---:|
+| 0 Setup and provider check | 10 |
+| 1 Synthetic corpus and profile | 25 |
+| 2 Golden set and chunkers | 25 |
+| 3 v1 baseline/logging/eval | 25 |
+| 4 v2, ablation and cutoff | 35 |
+| 5 Router/fallback/rollback/UI/evidence | 30 |
+| 6 RT1-RT11 red team | 20 |
+| 7 Frozen test run and override rating | 15 |
+| 8 README, clean-clone, secret scan, rehearsal | 25 |
+
+## Mandatory verification
+
+- Both pipeline versions return measurably different results.
+- Live rollback v2 -> v1 changes sources/conflict behavior.
+- Retriever and generation failures activate visible fallback traces.
+- Router uses at least two model labels under an explainable policy.
+- Test split is evaluated only after dev tuning is frozen.
+- Every number in reports comes from executed report/test artifacts.

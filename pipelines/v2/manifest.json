@@ -1,0 +1,1 @@
+{"version":"v2","retriever":"dense_plus_bm25_rrf","rerank":true,"rerank_top_n":6,"access_mode":"pre_filter","tau":0.58,"guaranteed_slot":0.35,"cutoff_evidence":"reports/sweeps/tau_v2.csv"}

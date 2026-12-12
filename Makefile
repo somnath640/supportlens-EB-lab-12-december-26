@@ -1,5 +1,5 @@
 PYTHON ?= python3
-.PHONY: setup data index test-fast eval qa redteam chaos demo reproduce
+.PHONY: setup data index test-fast eval qa redteam chaos demo reproduce doctor ui
 setup:
 	$(PYTHON) -m pip install -e .
 data:
@@ -24,3 +24,7 @@ demo:
 qa:
 	$(PYTHON) scripts/qa_run.py --mode all
 reproduce: setup data index qa
+doctor:
+	$(PYTHON) scripts/rag_doctor.py
+ui:
+	$(PYTHON) -m streamlit run app/streamlit_app.py
