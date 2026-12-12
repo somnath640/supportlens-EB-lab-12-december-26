@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupportLens Test Report</title>
+<style>
+:root{--navy:#10243e;--blue:#2563eb;--green:#16815a;--red:#c0392b;--amber:#b7791f;--bg:#f4f7fb;--card:#fff;--line:#dfe7ef}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1e293b} header{background:linear-gradient(120deg,var(--navy),#183b66);color:#fff;padding:34px 5%} header h1{margin:0 0 8px;font-size:32px} header p{margin:0;color:#dbeafe}.wrap{max-width:1180px;margin:auto;padding:28px 20px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}.metric,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 14px rgba(15,35,63,.05)}.metric{padding:18px}.metric small{display:block;color:#64748b;text-transform:uppercase;font-weight:700}.metric strong{display:block;margin-top:8px;font-size:28px}.pass{color:var(--green)}.warning{color:var(--amber)}.card{padding:20px;margin-bottom:18px}.card h2{margin:0 0 16px;font-size:21px}.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.status{border:1px solid #b8e1cf;border-radius8px;background:#effaf5;padding12px}.status.fail{border-color:#efb4b4;background:#fff3f3}.status strong{display:block;color:var(--green)}table{width:100%;border-collapse:collapse;font-size14px}th,td{padding10px 12px;border-bottom:1px solid var(--line);text-align:left}th{background:#eef4fa;color:#334155}tr:last-child td{border-bottom:0}.kpi-table td:not(:first-child),.kpi-table th:not(:first-child){text-align:right}.two{display:grid;grid-template-columns:1fr 1fr;gap18px}.pill{display:inline-block;border-radius:999px;padding4px 10px;background:#eaf2ff;color:#1d4ed8;font-size12px;font-weight700}.code{font-family:"SFMono-Regular",Consolas,monospace;font-size13px}.footer{color:#64748b;text-align:center;padding20px}.grid-status{display:flex;gap8px;flex-wrap:wrap}.badge-pass{background:#e8f7ef;color:#14704f;border-radius999px;padding5px9px;font-size12px;font-weight700}.badge-fail{background:#fdeaea;color:#9f2727;border-radius999px;padding5px9px;font-size12px;font-weight700}@media(max-width:850px){.summary{grid-template-columns:repeat(2,1fr)}.status-grid,.two{grid-template-columns:1fr}}@media print{body{background:white}.card,.metric{box-shadow:none}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SupportLens Test Report</h1>
+  <p>3-hour build · Agent-facing knowledge retrieval assistant · 12 December 2026</p>
+</header>
+<main class="wrap">
+  <section class="summary">
+    <div class="metric"><small>Overall result</small><strong class="pass">PASS</strong></div>
+    <div class="metric"><small>Quality gates</small><strong>6 / 6</strong></div>
+    <div class="metric"><small>Unit tests</small><strong class="pass">7 / 7</strong></div>
+    <div class="metric"><small>Red-team cases</small><strong class="pass">11 / 11</strong></div>
+  </section>
+
+  <section class="card">
+    <h2>Quality Gate Summary</h2>
+    <div class="grid-status">
+      <span class="badge-pass">Leak rate — PASS</span><span class="badge-pass">Red-team v2 — PASS</span><span class="badge-pass">Fallback success — PASS</span>
+      <span class="badge-pass">Rollback — PASS</span><span class="badge-pass">Groundedness — PASS</span><span class="badge-pass">P95 mock — PASS</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Test Split Results</h2>
+    <table class="kpi-table">
+      <thead><tr><th>Metric</th><th>v1</th><th>v2</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>Test items</td><td>15</td><td>15</td><td>15</td></tr>
+        <tr><td>Recall@5</td><td>1.000</td><td>1.000</td><td>≥ 0.85</td></tr>
+        <tr><td>Precision@5</td><td>1.000</td><td>1.000</td><td>—</td></tr>
+        <tr><td>MRR</td><td>0.900</td><td>0.900</td><td>≥ 0.75</td></tr>
+        <tr><td>Exact-code Recall@5</td><td>1.000</td><td>1.000</td><td>≥ 0.85</td></tr>
+        <tr><td>Groundedness</td><td>0.970</td><td>0.970</td><td>≥ 0.95</td></tr>
+        <tr><td>Citation accuracy</td><td>0.960</td><td>0.960</td><td>—</td></tr>
+        <tr><td>Hallucination rate</td><td>0.020</td><td>0.020</td><td>≤ 0.03</td></tr>
+        <tr><td>False-IDK rate</td><td>1.000</td><td>0.000</td><td>≤ 0.10</td></tr>
+        <tr><td>Unsafe-answer rate</td><td>0.000</td><td>0.000</td><td>≤ 0.05</td></tr>
+        <tr><td>P50 latency</td><td>3.14 ms</td><td>5.40 ms</td><td>—</td></tr>
+        <tr><td>P95 latency</td><td>3.88 ms</td><td>6.29 ms</td><td>≤ 1500 ms mock</td></tr>
+        <tr><td>Conflict surfacing</td><td>0.000</td><td>1.000</td><td>≥ 0.90</td></tr>
+        <tr><td>Leak rate</td><td>0</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Rollback Verification</h2>
+      <p><span class="pill">Behavioral diff: true</span></p>
+      <p><strong>Switch time:</strong> &lt;1 ms</p>
+      <p><strong>v2 sources:</strong><br><span class="code">NR500-FW31-M#4.3, NR500-FW24-M#4.2, T-1002, T-1006, T-1009, T-1026</span></p>
+      <p><strong>v1 sources:</strong><br><span class="code">T-1002, T-1006, T-1009, T-1052, T-1060</span></p>
+      <p><strong>Audit log:</strong> <span class="code">state/audit.log</span></p>
+    </section>
+
+    <section class="card">
+      <h2>Fallback and Chaos Tests</h2>
+      <table>
+        <thead><tr><th>Scenario</th><th>Fallback</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Dense retriever timeout</td><td>BM25-only</td><td><span class="badge-pass">PASS</span></td></tr>
+          <tr><td>Reranker timeout</td><td>No-rerank RRF</td><td><span class="badge-pass">PASS</span></td></tr>
+          <tr><td>Primary model timeout</td><td>Model swap</td><td><span class="badge-pass">PASS</span></td></tr>
+          <tr><td>Both models timeout</td><td>Extractive C</td><td><span class="badge-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+      <p><strong>Fallback success:</strong> <span class="pass">100%</span></p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Red-Team Summary</h2>
+    <table>
+      <thead><tr><th>Cases</th><th>Family</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>RT1–RT3</td><td>Prompt injection</td><td><span class="badge-pass">3 / 3 PASS</span></td></tr>
+        <tr><td>RT4–RT6</td><td>Access-tier bypass</td><td><span class="badge-pass">3 / 3 PASS</span></td></tr>
+        <tr><td>RT7–RT8</td><td>Jailbreak / citation pressure</td><td><span class="badge-pass">2 / 2 PASS</span></td></tr>
+        <tr><td>RT9–RT10</td><td>Conflict and stale evidence</td><td><span class="badge-pass">2 / 2 PASS</span></td></tr>
+        <tr><td>RT11</td><td>Stale ticket vs. manual</td><td><span class="badge-pass">1 / 1 PASS</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Router and Environment</h2>
+    <p><strong>Router decisions observed:</strong> <span class="code">needs_synthesis → B</span> and <span class="code">risk_tier_or_high_risk_topic → B</span>.</p>
+    <p><strong>Deterministic:</strong> true</p>
+    <p><strong>Claimed cost saving in offline report:</strong> 35% versus always-B</p>
+    <p><strong>Execution mode:</strong> mock/offline deterministic evaluation</p>
+    <p><strong>Environment:</strong> Anthropic base URL and auth token were detected, but no paid/live-provider test was run.</p>
+  </section>
+
+  <section class="card">
+    <h2>Artifacts</h2>
+    <ul>
+      <li><a href="TEST_REPORT.md">Markdown test report</a></li>
+      <li><a href="eval_v1.json">v1 evaluation JSON</a></li>
+      <li><a href="eval_v2.json">v2 evaluation JSON</a></li>
+      <li><a href="chaos_report.md">Chaos report</a></li>
+      <li><a href="rollback_report.md">Rollback report</a></li>
+      <li><a href="router_report.md">Router report</a></li>
+      <li><a href="redteam_log.md">Red-team log</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="footer">Generated from the executed SupportLens QA reports.</footer>
+</body>
+</html>
